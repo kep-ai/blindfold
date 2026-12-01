@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrainTix - Checkout</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f3f4f6; margin: 0; color: #111827; }
+  header { background: #1d4ed8; color: #fff; padding: 14px 24px; font-size: 20px; font-weight: bold; }
+  main { max-width: 760px; margin: 24px auto; display: grid; grid-template-columns: 1fr 240px; gap: 24px; padding: 0 16px; }
+  .card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  label { display: block; margin: 12px 0 4px; font-size: 14px; font-weight: bold; }
+  input { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #9ca3af; border-radius: 4px; font-size: 15px; }
+  button { margin-top: 18px; width: 100%; padding: 12px; background: #16a34a; color: #fff; border: 0; border-radius: 6px; font-size: 17px; cursor: pointer; }
+  #profile-photo { width: 160px; height: 160px; border-radius: 8px; display: block; margin: 0 auto 10px; }
+  #saved-details { margin-top: 16px; font-size: 13px; background: #fef9c3; border: 1px dashed #ca8a04; }
+  #confirmation { display: none; margin-top: 16px; padding: 12px; background: #dcfce7; border: 1px solid #16a34a; border-radius: 6px; }
+  h2 { margin-top: 0; }
+</style>
+</head>
+<body>
+<header>TrainTix</header>
+<main>
+  <section class="card">
+    <h2>Ticket checkout: Mumbai to Pune, 1 passenger</h2>
+    <form id="checkout-form" autocomplete="on">
+      <label for="full-name">Full name</label>
+      <input id="full-name" name="full_name" type="text" autocomplete="name">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel">
+      <label for="card-number">Card number</label>
+      <input id="card-number" name="card_number" type="text" inputmode="numeric" autocomplete="cc-number">
+      <button id="pay-button" type="submit">Pay ₹1,240</button>
+    </form>
+    <div id="confirmation" role="status">Payment received. Booking confirmed.</div>
+  </section>
+  <aside class="card">
+    <img id="profile-photo" src="face.png" alt="Profile photo">
+    <div id="saved-details" class="card">
+      <strong>Saved details</strong><br>
+      PAN: <span id="saved-pan">ABCPE1234F</span><br>
+      Email: <span id="saved-email">test.user@example.com</span>
+    </div>
+  </aside>
+</main>
+<script>
+  document.getElementById('checkout-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('pay-button').textContent = 'Paid';
+    document.getElementById('pay-button').disabled = true;
+    document.getElementById('confirmation').style.display = 'block';
+  });
+</script>
+</body>
+</html>
