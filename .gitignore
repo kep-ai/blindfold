@@ -1,0 +1,8 @@
+.env
+logs/*
+!logs/.gitkeep
+vault/vault.db
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

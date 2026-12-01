@@ -1,0 +1,13 @@
+playwright
+browser-use
+anthropic
+cryptography
+mediapipe
+opencv-python-headless
+numpy
+pillow
+python-dotenv
+requests
+streamlit
+pytest
+spacy
